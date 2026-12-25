@@ -1,0 +1,50 @@
+# 1. Purpose and scope
+1.1 This policy covers every purchase of goods or services made with company money.
+1.2 It applies to all departments and all employees, including temporary staff.
+1.3 Salaries, rent and utility bills are not covered by this policy.
+1.4 The Procurement Office owns this document and reviews it once a year.
+
+# 2. Making a request
+2.1 A purchase request must state the item, the quantity, the budget and the date it is needed.
+2.2 A request with missing information is returned to the employee before any vendor is contacted.
+2.3 The budget must be written in Egyptian pounds and include delivery cost.
+2.4 One request covers one type of product. Different products need separate requests.
+
+# 3. Quotations
+3.1 Purchases up to 50,000 EGP need at least one written quotation.
+3.2 Purchases above 50,000 EGP and up to 500,000 EGP need at least two written quotations.
+3.3 Purchases above 500,000 EGP need at least three written quotations from different vendors.
+3.4 A quotation is valid for 30 days from its issue date unless it says otherwise.
+3.5 Splitting one purchase into smaller requests to avoid these limits is not allowed.
+
+# 4. Choosing a vendor
+4.1 Vendors with a rating below 3.0 cannot be selected.
+4.2 The selected offer must be within the approved budget and arrive before the required date.
+4.3 When several offers qualify, the lowest total price is preferred.
+4.4 A more expensive offer may be selected if the reason is written in the recommendation.
+4.5 An employee with a family or financial link to a vendor must declare it and leave the decision.
+
+# 5. Approval
+5.1 Every purchase needs written approval before an order is sent to a vendor.
+5.2 The department manager approves purchases up to 500,000 EGP.
+5.3 Purchases above 500,000 EGP need approval from the Finance Director.
+5.4 Nobody can approve a request that they submitted themselves.
+5.5 The approver can approve the request, reject it with a reason, or ask for changes.
+
+# 6. IT equipment
+6.1 Laptops must have at least 16 GB of memory and a warranty of at least 24 months.
+6.2 Monitors must have a warranty of at least 12 months.
+6.3 Printers are shared. A department can have one printer for every 15 employees.
+6.4 Orders of more than 10 laptops must be reviewed by the IT department first.
+
+# 7. Delivery and payment
+7.1 The receiving employee checks the quantity and condition of goods on the delivery day.
+7.2 Damaged or missing items must be reported to the vendor within 3 working days.
+7.3 Invoices are paid within 30 days of accepted delivery.
+7.4 Advance payment cannot be more than 20 percent of the total price.
+
+# 8. Urgent purchases
+8.1 A purchase is urgent only if waiting would stop work or put people at risk.
+8.2 An urgent purchase up to 100,000 EGP can go ahead with one quotation.
+8.3 Urgent purchases still need approval, which can be given by email.
+8.4 Poor planning is not a valid reason for an urgent purchase.

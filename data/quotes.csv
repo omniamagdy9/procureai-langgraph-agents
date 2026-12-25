@@ -1,0 +1,22 @@
+number,vendor,product,unit_price,delivery_days,warranty_months
+Q-001,Nile Supplies,Laptop,39000,30,24
+Q-002,Delta Trading,Laptop,43000,10,24
+Q-003,Lotus Systems,Laptop,47000,7,36
+Q-004,Oasis Group,Laptop,44500,12,24
+Q-005,Horus Solutions,Laptop,38500,9,24
+Q-006,Luxor Systems,Laptop,45500,8,12
+Q-007,Sphinx Group,Monitor,9200,8,24
+Q-008,Nile Trading,Monitor,7900,5,12
+Q-009,Sinai Systems,Monitor,8900,14,12
+Q-010,Luxor Trading,Monitor,9600,4,36
+Q-011,Delta Supplies,Monitor,8700,21,6
+Q-012,Horus Group,Office Chair,5600,12,12
+Q-013,Luxor Solutions,Office Chair,5300,20,24
+Q-014,Lotus Group,Office Chair,4700,6,12
+Q-015,Sinai Supplies,Office Chair,5900,5,24
+Q-016,Oasis Systems,Office Chair,5450,9,12
+Q-017,Sinai Trading,Printer,18200,7,12
+Q-018,Oasis Trading,Printer,15900,10,12
+Q-019,Sphinx Supplies,Printer,17800,15,24
+Q-020,Delta Trading,Printer,18900,5,12
+Q-021,Nile Group,Printer,17500,25,12

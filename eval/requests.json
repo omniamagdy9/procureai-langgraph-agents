@@ -1,0 +1,212 @@
+[
+  {
+    "text": "We need 20 laptops within 14 days, budget 900,000 EGP",
+    "item": "Laptop",
+    "quantity": 20,
+    "budget": 900000,
+    "days": 14
+  },
+  {
+    "text": "محتاجين 20 لابتوب لفريق الداتا بميزانية 900 ألف جنيه خلال أسبوعين",
+    "item": "Laptop",
+    "quantity": 20,
+    "budget": 900000,
+    "days": 14
+  },
+  {
+    "text": "Please order 5 monitors. Budget is 50k EGP and we need them in 10 days.",
+    "item": "Monitor",
+    "quantity": 5,
+    "budget": 50000,
+    "days": 10
+  },
+  {
+    "text": "عاوزين 10 شاشات، الميزانية 100 ألف جنيه، والتسليم خلال أسبوع",
+    "item": "Monitor",
+    "quantity": 10,
+    "budget": 100000,
+    "days": 7
+  },
+  {
+    "text": "12 office chairs, max 70,000 EGP, needed within two weeks",
+    "item": "Office Chair",
+    "quantity": 12,
+    "budget": 70000,
+    "days": 14
+  },
+  {
+    "text": "محتاجين 8 كراسي مكتب بميزانية ٥٠ ألف جنيه خلال ١٠ أيام",
+    "item": "Office Chair",
+    "quantity": 8,
+    "budget": 50000,
+    "days": 10
+  },
+  {
+    "text": "Our team needs a printer. We can spend 20,000 EGP and need it in 3 weeks.",
+    "item": "Printer",
+    "quantity": 1,
+    "budget": 20000,
+    "days": 21
+  },
+  {
+    "text": "طابعتين للقسم، معانا 40 ألف، ومحتاجينهم خلال 15 يوم",
+    "item": "Printer",
+    "quantity": 2,
+    "budget": 40000,
+    "days": 15
+  },
+  {
+    "text": "Three new developers join in 9 days, so we need 3 laptops. Budget 140k.",
+    "item": "Laptop",
+    "quantity": 3,
+    "budget": 140000,
+    "days": 9
+  },
+  {
+    "text": "Budget: 1.2 million EGP. Items: 25 laptops. Deadline: 30 days.",
+    "item": "Laptop",
+    "quantity": 25,
+    "budget": 1200000,
+    "days": 30
+  },
+  {
+    "text": "محتاجة 15 لابتوب خلال شهر والميزانية 700000 جنيه",
+    "item": "Laptop",
+    "quantity": 15,
+    "budget": 700000,
+    "days": 30
+  },
+  {
+    "text": "Can we get 40 monitors for the new office? 400,000 EGP, one month.",
+    "item": "Monitor",
+    "quantity": 40,
+    "budget": 400000,
+    "days": 30
+  },
+  {
+    "text": "30 chairs for the new floor, 180 thousand pounds, in 20 days",
+    "item": "Office Chair",
+    "quantity": 30,
+    "budget": 180000,
+    "days": 20
+  },
+  {
+    "text": "نص مليون جنيه لشراء 11 لابتوب خلال 12 يوم",
+    "item": "Laptop",
+    "quantity": 11,
+    "budget": 500000,
+    "days": 12
+  },
+  {
+    "text": "Need 2 screens asap, within 5 days, up to 19,500 EGP",
+    "item": "Monitor",
+    "quantity": 2,
+    "budget": 19500,
+    "days": 5
+  },
+  {
+    "text": "We need 20 laptops, budget 900,000 EGP",
+    "item": "Laptop",
+    "quantity": 20,
+    "budget": 900000,
+    "days": null
+  },
+  {
+    "text": "محتاجين 6 كراسي مكتب خلال أسبوع",
+    "item": "Office Chair",
+    "quantity": 6,
+    "budget": null,
+    "days": 7
+  },
+  {
+    "text": "We need monitors within 14 days, budget 80,000 EGP",
+    "item": "Monitor",
+    "quantity": null,
+    "budget": 80000,
+    "days": 14
+  },
+  {
+    "text": "I need 4 of them in 10 days, budget 30,000 EGP",
+    "item": null,
+    "quantity": 4,
+    "budget": 30000,
+    "days": 10
+  },
+  {
+    "text": "عاوزين لابتوبات",
+    "item": "Laptop",
+    "quantity": null,
+    "budget": null,
+    "days": null
+  },
+  {
+    "text": "Please buy 3 coffee machines for 60,000 EGP in 14 days",
+    "item": null,
+    "quantity": 3,
+    "budget": 60000,
+    "days": 14
+  },
+  {
+    "text": "محتاجين 2 تكييف بميزانية 50 ألف خلال أسبوعين",
+    "item": null,
+    "quantity": 2,
+    "budget": 50000,
+    "days": 14
+  },
+  {
+    "text": "10 laptops as soon as possible, 450,000 EGP",
+    "item": "Laptop",
+    "quantity": 10,
+    "budget": 450000,
+    "days": null
+  },
+  {
+    "text": "Not 10 but 12 laptops, budget 550,000 EGP, in 21 days",
+    "item": "Laptop",
+    "quantity": 12,
+    "budget": 550000,
+    "days": 21
+  },
+  {
+    "text": "We have 6 employees and need one chair each. 36,000 EGP, 9 days.",
+    "item": "Office Chair",
+    "quantity": 6,
+    "budget": 36000,
+    "days": 9
+  },
+  {
+    "text": "The last order had 50 chairs. This time we need 15, for 90,000 EGP, within 12 days.",
+    "item": "Office Chair",
+    "quantity": 15,
+    "budget": 90000,
+    "days": 12
+  },
+  {
+    "text": "Replace our old printer. 18,500 EGP, one week.",
+    "item": "Printer",
+    "quantity": 1,
+    "budget": 18500,
+    "days": 7
+  },
+  {
+    "text": "احنا 5 موظفين وعاوزين لكل واحد شاشتين، 95 ألف جنيه، خلال 14 يوم",
+    "item": "Monitor",
+    "quantity": 10,
+    "budget": 95000,
+    "days": 14
+  },
+  {
+    "text": "7 notebooks computers for HR, 320,000 EGP, 15 days",
+    "item": "Laptop",
+    "quantity": 7,
+    "budget": 320000,
+    "days": 15
+  },
+  {
+    "text": "Hello, is anyone there?",
+    "item": null,
+    "quantity": null,
+    "budget": null,
+    "days": null
+  }
+]

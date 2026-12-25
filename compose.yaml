@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file: .env
+    volumes:
+      # keeps the database and waiting requests when the container is replaced
+      - storage:/app/storage
+    restart: unless-stopped
+
+volumes:
+  storage:

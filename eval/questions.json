@@ -1,0 +1,82 @@
+[
+  {
+    "question": "How many quotes do I need for 900,000 EGP?",
+    "rule": "3.3"
+  },
+  {
+    "question": "كام عرض سعر محتاج لو المبلغ فوق 500 ألف؟",
+    "rule": "3.3"
+  },
+  {
+    "question": "Is one quotation enough for a small purchase of 30,000 EGP?",
+    "rule": "3.1"
+  },
+  {
+    "question": "How long does a quotation stay valid?",
+    "rule": "3.4"
+  },
+  {
+    "question": "Can I divide a big purchase into smaller ones?",
+    "rule": "3.5"
+  },
+  {
+    "question": "ينفع أقسم الطلب الكبير على طلبات صغيرة؟",
+    "rule": "3.5"
+  },
+  {
+    "question": "What is the lowest vendor rating allowed?",
+    "rule": "4.1"
+  },
+  {
+    "question": "أقل تقييم مسموح بيه للمورد كام؟",
+    "rule": "4.1"
+  },
+  {
+    "question": "My cousin owns the supplier, what should I do?",
+    "rule": "4.5"
+  },
+  {
+    "question": "Who signs purchases over 500,000 EGP?",
+    "rule": "5.3"
+  },
+  {
+    "question": "مين يوافق على مشتريات أكتر من 500 ألف جنيه؟",
+    "rule": "5.3"
+  },
+  {
+    "question": "Can I approve my own request?",
+    "rule": "5.4"
+  },
+  {
+    "question": "ينفع أوافق على طلبي بنفسي؟",
+    "rule": "5.4"
+  },
+  {
+    "question": "Minimum laptop warranty and memory",
+    "rule": "6.1"
+  },
+  {
+    "question": "الضمان المطلوب للابتوب كام شهر؟",
+    "rule": "6.1"
+  },
+  {
+    "question": "How many printers can a department have?",
+    "rule": "6.3"
+  },
+  {
+    "question": "When must I report broken items to the supplier?",
+    "rule": "7.2"
+  },
+  {
+    "question": "How much can we pay in advance?",
+    "rule": "7.4"
+  },
+  {
+    "question": "نقدر ندفع كام مقدم للمورد؟",
+    "rule": "7.4"
+  },
+  {
+    "question": "Is bad planning a reason for an urgent purchase?",
+    "rule": "8.4"
+  }
+]
