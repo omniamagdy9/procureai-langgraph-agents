@@ -1,8 +1,10 @@
 import streamlit as st
 
 from services import cases
+from services.startup import prepare
 
 st.set_page_config(page_title="Manager approval", page_icon="✅")
+prepare()
 st.title("Waiting for approval")
 
 LABELS = {"approve": "Approve", "revise": "Get one more quote", "reject": "Reject"}

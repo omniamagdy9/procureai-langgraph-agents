@@ -13,6 +13,7 @@ dependencies = [
     "langgraph-checkpoint-sqlite>=3.2.0",
     "pydantic>=2.14.4",
     "pypdf>=7.4.2",
+    "pysqlite3-binary>=0.5.4.post2 ; sys_platform == 'linux'",
     "python-dotenv>=1.2.4",
     "rank-bm25>=0.2.2",
     "streamlit>=1.69.0",

@@ -3,8 +3,10 @@ import streamlit as st
 import config
 from services import cases
 from services.database import list_names
+from services.startup import prepare
 
 st.set_page_config(page_title="ProcureAI", page_icon="📦")
+prepare()
 
 STATUS = {
     "processing": "Stopped before finishing",

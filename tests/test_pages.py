@@ -1,7 +1,14 @@
+import pytest
 from streamlit.testing.v1 import AppTest
 
 import config
 from services import cases
+
+
+@pytest.fixture(autouse=True)
+def storage_is_ready(monkeypatch):
+    # conftest already built the files, so the pages must not download the model
+    monkeypatch.setattr("services.startup.setup", lambda: None)
 
 
 def test_employee_page_sends_a_request(fake_llm):

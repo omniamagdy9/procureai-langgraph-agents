@@ -4,6 +4,9 @@ A team of agents that prepares purchase requests. An employee writes what they n
 English or Arabic, the agents check the company policy and compare vendor quotes, and a
 manager makes the final decision. No order is created without that approval.
 
+## Live Demo
+click on this link 
+
 ## How it works
 
 ```mermaid
@@ -99,6 +102,7 @@ docker compose up --build
 
 Then open http://localhost:8501.
 
+
 ## Project structure
 
 ```
@@ -110,7 +114,7 @@ agents/           intake, policy, vendor, analyst, report
 graph/            state, supervisor, pauses, builder
 rag/              chunks, store, search
 tools/            quotes, vendors, scoring, orders
-services/         database, LLM, purchase cases
+services/         database, LLM, purchase cases, first start
 scripts/          builds the database, PDFs and index
 data/             database schema and vendor quotes
 policies/         purchasing policy
@@ -119,8 +123,3 @@ tests/
 storage/          generated files, not in Git
 ```
 
-## Limits
-
-- All vendors, prices, quotes and history are synthetic.
-- There is no login. The app shows who must approve a request but does not verify it.
-- Quote PDFs must follow the layout created by `scripts/make_pdfs.py`.
