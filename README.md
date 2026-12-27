@@ -5,7 +5,13 @@ English or Arabic, the agents check the company policy, compare vendor quotes an
 offers, and a manager makes the final decision. No order is created without that approval.
 
 ## Live Demo
-click on this link https://lnjwlrqukbdqpezrsygfja.streamlit.app/
+
+**[Open ProcureAI](https://hbdur2ps2fbvug7vv6gdnd.streamlit.app/)**
+
+Open the **patterns** page in the sidebar and run **Reviewers and debate**. It shows the
+reviewers, the debate and the report check in one request.
+
+
 
 ## How it works
 
@@ -45,13 +51,46 @@ flowchart TD
 
 ## Multi-agent patterns
 
-- **Fan-out and blackboard.** The three reviewers run at the same time. Each one adds its notes
-  to `reviews` in the shared state, and an offer rejected by any of them cannot be approved.
-- **Debate and judge.** The cheapest offer normally wins (rule 4.3). If another valid offer is
-  faster, has a longer warranty or a better rating, two agents argue and a judge picks one. With
-  no real choice, the debate is skipped and costs nothing.
-- **Answer revision.** The critic looks for amounts that are not in the facts and for a missing
-  vendor name. The report gets one correction.
+| Pattern | Where it is used | Code |
+|---|---|---|
+| Supervisor | Decides which agent works next | `graph/supervisor.py` |
+| Fan-out and blackboard | Three reviewers check the offers at the same time | `agents/it_review.py`, `finance_review.py`, `compliance_review.py` |
+| Debate and judge | Two agents argue for two good offers, a third picks one | `agents/debate.py` |
+| Answer revision | A critic sends a wrong report back to the writer | `agents/critic.py`, `report.py` |
+| Human in the loop | The graph stops for missing details and for approval | `graph/pauses.py` |
+
+### Fan-out and blackboard
+
+The IT, finance and compliance reviewers run in parallel. They never talk to each other, each
+one adds its notes to `reviews` in the shared state. An offer rejected by IT or finance cannot
+be approved. Compliance only warns, because a person has to judge a possible split purchase.
+
+### Debate and judge
+
+The cheapest offer normally wins (rule 4.3). If another valid offer is faster, has a longer
+warranty or a better rating, one agent argues for each offer and a judge picks one with a
+reason. When there is no real choice, the debate is skipped and no LLM call is spent on it.
+
+### Answer revision
+
+The critic is plain Python. It looks for amounts that are not in the facts and for a missing
+vendor name, then sends the report back with one concrete fix. After one correction, a report
+that is still wrong is replaced by the plain facts.
+
+### See them in the app
+
+The `patterns` page has five ready examples:
+
+| Example | What it shows |
+|---|---|
+| Reviewers and debate | IT rejects a laptop with 8 GB of memory, then two offers are debated |
+| Debate, and a manager who disagrees | Approving another offer needs a written reason |
+| No real choice, no debate | Only one offer is valid, so the debate is skipped |
+| One purchase split into two requests | Compliance warns about the second request |
+| The department budget is used up | Finance rejects every offer |
+
+For each request the page shows the steps in order, the notes of the reviewers, the debate and
+the report check.
 
 ## Design decisions
 
@@ -60,8 +99,6 @@ flowchart TD
 - **The LLM never does the maths.** Prices, limits and ranking are calculated in Python.
 - **Sources come from the PDF.** Rule numbers given by the model are kept only if the
   search really returned them, and the page number is read from the document.
-- **Reports are checked.** If a report is still wrong after one correction, the app shows a
-  plain version instead.
 - **The manager can disagree.** Another valid offer can be approved with a written reason
   (rule 4.4). The budget is checked again at that moment.
 - **Waiting requests are saved.** The graph pauses with `interrupt` and its state is stored
@@ -130,7 +167,6 @@ docker compose up --build
 
 Then open http://localhost:8501.
 
-
 ## Project structure
 
 ```
@@ -151,4 +187,3 @@ eval/             evaluation sets and script
 tests/
 storage/          generated files, not in Git
 ```
-
