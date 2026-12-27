@@ -11,6 +11,7 @@ import config
 from rag.store import build_store
 from scripts.make_data import make_data
 from scripts.make_pdfs import make_policy, make_quotes
+from services.database import upgrade
 
 # remembers which version of the policy was indexed
 INDEXED_POLICY = config.STORAGE / "indexed_policy.txt"
@@ -25,6 +26,7 @@ def main():
     config.STORAGE.mkdir(exist_ok=True)
 
     if config.DB_PATH.exists():
+        upgrade()
         print("database: already there")
     else:
         for table, count in make_data().items():

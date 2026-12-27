@@ -1,7 +1,6 @@
 import pytest
 
 import config
-from agents.report import matches_facts
 from services import cases, llm
 from services.database import connect
 
@@ -110,14 +109,3 @@ def test_request_continues_after_an_error(fake_llm, monkeypatch):
 
     monkeypatch.setattr(llm, "write", fake_llm.write)
     assert cases.process(case_id)["status"] == "waiting"
-
-
-def test_report_with_an_invented_price_is_replaced(fake_llm):
-    fake_llm.report = "I recommend Delta Trading at 700,000 EGP."
-    assert send()["state"]["report"].startswith("Request: 20 x Laptop")
-
-
-def test_matches_facts_checks_the_vendor_name():
-    best = {"vendor": "Delta Trading"}
-    assert matches_facts("Delta Trading costs 860,000 EGP.", "860,000 EGP", best)
-    assert not matches_facts("Pick the second one.", "860,000 EGP", best)

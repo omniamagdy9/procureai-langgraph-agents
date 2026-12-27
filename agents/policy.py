@@ -6,7 +6,7 @@ from services import llm
 QUESTIONS = [
     "How many written quotations does a purchase of {budget:,} EGP need?",
     "Which vendor rating is too low to be selected?",
-    "What warranty and other rules apply to {item}?",
+    "What warranty, memory and other rules apply to {item}?",
     "Who approves purchases of {budget:,} EGP?",
 ]
 
@@ -21,6 +21,7 @@ Fill in:
 - min_quotes: how many quotations this purchase needs, based on its budget.
 - min_rating: the lowest vendor rating allowed.
 - min_warranty: the minimum warranty in months for this item, or 0 if no rule sets one.
+- min_memory: the minimum memory in GB for this item, or 0 if no rule sets one.
 - approver: the job title of the person who must approve this purchase.
 - notes: other rules in the list that the approver must check for this purchase. Can be empty.
 - rules_used: the numbers of the rules you used, for example 3.3."""
@@ -32,6 +33,7 @@ class PolicyCheck(BaseModel):
     min_quotes: int
     min_rating: float
     min_warranty: int = Field(description="months, 0 if there is no rule")
+    min_memory: int = Field(description="GB, 0 if there is no rule")
     approver: str
     notes: list[str]
     rules_used: list[str] = Field(description="rule numbers such as 3.3")

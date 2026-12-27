@@ -14,6 +14,7 @@ FIELDS = {
     "unit_price": r"Unit price: ([\d,]+) EGP",
     "days": r"Delivery: (\d+) days",
     "warranty": r"Warranty: (\d+) months",
+    "specs": r"Specs: (.+)",
 }
 NUMBERS = ("unit_price", "days", "warranty")
 

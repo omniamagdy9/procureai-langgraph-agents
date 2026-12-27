@@ -34,3 +34,8 @@ LLM_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 EMBEDDING_MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 MAX_REVISIONS = 2
+MAX_DRAFTS = 2  # the first report and one correction
+
+# budgets where the policy starts asking for one more quote (rules 3.1 to 3.3)
+QUOTE_LIMITS = (50_000, 500_000)
+SPLIT_DAYS = 30

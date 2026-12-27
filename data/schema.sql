@@ -46,5 +46,7 @@ CREATE TABLE cases (
     status     TEXT NOT NULL DEFAULT 'processing'
                CHECK (status IN ('processing', 'needs_info', 'waiting', 'approved', 'rejected')),
     order_id   INTEGER UNIQUE REFERENCES orders(id),
+    product    TEXT,
+    budget     INTEGER,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

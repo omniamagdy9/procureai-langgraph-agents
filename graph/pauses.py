@@ -4,9 +4,13 @@ from langgraph.types import Command, interrupt
 
 import config
 from graph.state import missing_fields
+from tools.history import budget_left
+from tools.offers import open_offers, recommended
 
 # clearing these makes the supervisor repeat only that part of the work
-REDO_QUOTES = {"quotes": None, "scores": None, "report": None}
+REDO_QUOTES = dict.fromkeys(
+    ("quotes", "scores", "reviews", "arguments", "choice", "draft", "drafts", "fix", "report")
+)
 
 
 def clarify(state):
@@ -17,23 +21,39 @@ def clarify(state):
 
 
 def allowed_actions(state):
-    scores = state["scores"]
-    enough_quotes = len(scores) >= state["policy"]["min_quotes"]
+    enough_quotes = len(state["scores"]) >= state["policy"]["min_quotes"]
 
     actions = ["reject"]
     if state.get("revisions", 0) < config.MAX_REVISIONS:
         actions.insert(0, "revise")
-    if scores and not scores[0]["problems"] and enough_quotes:
+    if open_offers(state) and enough_quotes:
         actions.insert(0, "approve")
     return actions
 
 
+def check_decision(state, decision):
+    """Why this decision cannot be accepted, or None."""
+    if decision["action"] not in allowed_actions(state):
+        return "This action is not allowed for this request."
+    if decision["action"] != "approve":
+        return None
+
+    offer = next((o for o in open_offers(state) if o["number"] == decision["number"]), None)
+    if offer is None:
+        return "This offer does not meet the conditions."
+    # another order may have used the money while this one was waiting
+    if offer["price"] > budget_left(state["department"]):
+        return "The department does not have enough budget left for this offer."
+    if offer["number"] != recommended(state)["number"] and not decision.get("reason"):
+        return "Write why you chose an offer that was not recommended (rule 4.4)."
+    return None
+
+
 def approval(state):
-    actions = allowed_actions(state)
-    decision = interrupt({"type": "approval", "actions": actions})
+    decision = interrupt({"type": "approval", "actions": allowed_actions(state)})
     action = decision["action"]
 
-    if action not in actions:
+    if check_decision(state, decision):
         return Command(goto="approval")
     if action == "approve":
         return Command(goto="create_order", update={"decision": decision})

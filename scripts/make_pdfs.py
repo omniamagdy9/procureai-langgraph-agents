@@ -41,5 +41,6 @@ def make_quotes():
         add_line(pdf, f"Unit price: {int(quote['unit_price']):,} EGP")
         add_line(pdf, f"Delivery: {quote['delivery_days']} days")
         add_line(pdf, f"Warranty: {quote['warranty_months']} months")
+        add_line(pdf, f"Specs: {quote['specs']}")
         pdf.output(str(config.QUOTES_DIR / f"{quote['number']}.pdf"))
     return len(quotes)

@@ -1,8 +1,8 @@
 # ProcureAI
 
 A team of agents that prepares purchase requests. An employee writes what they need in
-English or Arabic, the agents check the company policy and compare vendor quotes, and a
-manager makes the final decision. No order is created without that approval.
+English or Arabic, the agents check the company policy, compare vendor quotes and review the
+offers, and a manager makes the final decision. No order is created without that approval.
 
 ## Live Demo
 click on this link https://lnjwlrqukbdqpezrsygfja.streamlit.app/
@@ -17,7 +17,13 @@ flowchart TD
     S <--> P[Policy: search the policy PDF]
     S <--> V[Vendor: read the quote PDFs]
     S <--> A[Analyst: check and rank offers]
+    S --> B1[IT review] & B2[Finance review] & B3[Compliance review]
+    B1 & B2 & B3 --> S
+    S -- two good offers --> D1[For the cheapest] & D2[For the rival]
+    D1 & D2 --> S
+    S <--> J[Judge: pick one]
     S <--> R[Report: explain the choice]
+    S <--> K[Critic: check the report]
     S --> M{Manager}
     M -- approve --> O[Purchase order]
     M -- one more quote --> S
@@ -30,7 +36,22 @@ flowchart TD
 | Policy | Finds the rules for this purchase, with page numbers | Hybrid RAG and LLM |
 | Vendor | Collects quotes and vendor ratings | PDF parsing and SQLite |
 | Analyst | Rejects offers that break a rule, ranks the rest | Plain Python |
-| Report | Explains the recommendation | LLM, checked against the facts |
+| IT review | Compares laptop memory with the policy | LLM reads the specs, Python compares |
+| Finance review | Checks what is left of the department budget | SQLite |
+| Compliance review | Warns about one purchase split into small requests | SQLite |
+| Debate and judge | Argue for two good offers, then pick one | LLM |
+| Report | Explains the recommendation | LLM |
+| Critic | Sends a wrong report back once with one fix | Plain Python |
+
+## Multi-agent patterns
+
+- **Fan-out and blackboard.** The three reviewers run at the same time. Each one adds its notes
+  to `reviews` in the shared state, and an offer rejected by any of them cannot be approved.
+- **Debate and judge.** The cheapest offer normally wins (rule 4.3). If another valid offer is
+  faster, has a longer warranty or a better rating, two agents argue and a judge picks one. With
+  no real choice, the debate is skipped and costs nothing.
+- **Answer revision.** The critic looks for amounts that are not in the facts and for a missing
+  vendor name. The report gets one correction.
 
 ## Design decisions
 
@@ -39,8 +60,10 @@ flowchart TD
 - **The LLM never does the maths.** Prices, limits and ranking are calculated in Python.
 - **Sources come from the PDF.** Rule numbers given by the model are kept only if the
   search really returned them, and the page number is read from the document.
-- **Reports are checked.** If the text contains an amount that is not in the facts, the app
-  shows a plain version instead.
+- **Reports are checked.** If a report is still wrong after one correction, the app shows a
+  plain version instead.
+- **The manager can disagree.** Another valid offer can be approved with a written reason
+  (rule 4.4). The budget is checked again at that moment.
 - **Waiting requests are saved.** The graph pauses with `interrupt` and its state is stored
   in SQLite, so a request survives a restart.
 
@@ -71,7 +94,8 @@ uv run python -m scripts.setup
 uv run streamlit run app.py
 ```
 
-The first page is for employees, the `manager` page in the sidebar is for approvals.
+The first page is for employees, the `manager` page in the sidebar is for approvals. The
+`patterns` page runs ready examples and shows which agents worked on a request.
 To try the same flow in the terminal:
 
 ```bash
@@ -81,6 +105,10 @@ uv run python main.py
 Example request:
 
 > We need 20 laptops within 14 days, budget 900,000 EGP
+
+To see the reviewers and the debate in one request:
+
+> We need 25 laptops within 30 days, budget 1,200,000 EGP
 
 ## Tests and evaluation
 
@@ -107,14 +135,15 @@ Then open http://localhost:8501.
 
 ```
 app.py            employee page
-pages/            manager page
+pages/            manager and patterns pages
+views.py          parts shared by the pages
 main.py           terminal version
 config.py         paths and settings
-agents/           intake, policy, vendor, analyst, report
+agents/           one file for each agent, the debate is in debate.py
 graph/            state, supervisor, pauses, builder
 rag/              chunks, store, search
-tools/            quotes, vendors, scoring, orders
-services/         database, LLM, purchase cases, first start
+tools/            quotes, vendors, scoring, offers, history, checks, orders
+services/         database, LLM, purchase cases, examples, first start
 scripts/          builds the database, PDFs and index
 data/             database schema and vendor quotes
 policies/         purchasing policy

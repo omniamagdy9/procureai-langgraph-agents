@@ -30,7 +30,8 @@ def test_fuse_prefers_rules_found_by_both_searches():
 def test_quotes_are_read_from_pdf():
     first = find_quotes("Laptop")[0]
     assert first == {"number": "Q-001", "vendor": "Nile Supplies", "product": "Laptop",
-                     "unit_price": 39_000, "days": 30, "warranty": 24}
+                     "unit_price": 39_000, "days": 30, "warranty": 24,
+                     "specs": "Core i5, 8 GB RAM, 512 GB SSD"}
 
 
 def test_damaged_quote_is_skipped():

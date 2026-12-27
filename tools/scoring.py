@@ -13,7 +13,11 @@ def find_problems(quote, request, policy):
     return problems
 
 
-def rank_quotes(quotes, request, policy):
+def best_first(offer):
     """Offers without problems come first, then the cheapest."""
+    return len(offer["problems"]) > 0, offer["price"]
+
+
+def rank_quotes(quotes, request, policy):
     ranked = [{**q, "problems": find_problems(q, request, policy)} for q in quotes]
-    return sorted(ranked, key=lambda q: (len(q["problems"]) > 0, q["price"]))
+    return sorted(ranked, key=best_first)
